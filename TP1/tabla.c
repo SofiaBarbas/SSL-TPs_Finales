@@ -3,11 +3,23 @@
 #include "tabla.h"
 #include "conversion.h"
 
-void armarTabla(float valorIni, float valorFin, float incre[], int increCantidad){
+void armarTabla(float valorIni, float valorFin, float incremento){
     float valorI = valorIni;
     float valorF = valorFin;
-    float valorIDOS = conver(valorI);
-    printf("| %4s | %7s |\n", "psi ", "kpa");
+
+    //VALIDO VALORES
+    assert(incremento > 0);
+    assert(valorI <= valorF);
+    //ARMO ENCABEZADO
+    printf("|  psi  |   kPa   |\n");
+    printf("|-------|---------|\n");
+    //VOY DEL VALOR INICIAL AL FINAL Y CONVIERTO A MEDIDA QUE LEO
+    for(valorI; valorI <= valorF; valorI+=incremento){
+        float valorIDOS = conver(valorI);
+        printf("| %5.2f | %7.2f |\n", valorI, valorIDOS);
+    }
+
+    /* printf("| %4s | %7s |\n", "psi ", "kpa");
     printf("| %4s | %7s |\n", valorI, valorIDOS);
     if(increCantidad == 0){
         float incremento = 1;
@@ -19,7 +31,7 @@ void armarTabla(float valorIni, float valorFin, float incre[], int increCantidad
     } else {
         int i = 0;
         int tam = sizeof(incre) / sizeof(incre[0]);
-        while(valorI < valorF){ 
+        while(valorI < valorF){
             if(i<=tam){
             float incremento = incre[i];
             valorI = valorI + incremento;
@@ -32,5 +44,5 @@ void armarTabla(float valorIni, float valorFin, float incre[], int increCantidad
             printf("| %4s | %7s |\n", valorI, valorIDOS);
             }
         }
-    } 
+    } */
 }
