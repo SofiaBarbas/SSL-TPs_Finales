@@ -3,20 +3,22 @@
 #include "tabla.h"
 #include "conversion.h"
 
-void armarTabla(float valorIni, float valorFin, float incremento){
-    float valorI = valorIni;
-    float valorF = valorFin;
+void armarTabla(float valorInicial, float valorFinal, float incremento){
+    float valorI = valorInicial;
+    float valorF = valorFinal;
 
     //VALIDO VALORES
     assert(incremento > 0);
     assert(valorI <= valorF);
+    
     //ARMO ENCABEZADO
-    printf("|  psi  |   kPa   |\n");
-    printf("|-------|---------|\n");
+    printf("|  psi |   kPa   |\n");
+    printf("|------|---------|\n");
+
     //VOY DEL VALOR INICIAL AL FINAL Y CONVIERTO A MEDIDA QUE LEO
-    for(valorI; valorI <= valorF; valorI+=incremento){
+    for(; valorI <= valorF; valorI += incremento){
         float valorIDOS = conver(valorI);
-        printf("| %5.2f | %7.2f |\n", valorI, valorIDOS);
+        printf("| %.1f | %.3f |\n", valorI, valorIDOS);
     }
 
     /* printf("| %4s | %7s |\n", "psi ", "kpa");

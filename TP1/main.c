@@ -5,7 +5,7 @@
 int main (int argc, char *argv[]) {
 
     if (argc < 3) {
-        fprintf(stderr, "Uso: %s inicio fin [incremento]\n", argv[0]);
+        printf("Error: Faltan argumentos. Uso: programa inicio fin [incremento]\n");
         return 1;
     }
 

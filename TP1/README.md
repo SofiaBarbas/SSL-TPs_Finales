@@ -13,7 +13,7 @@ Programa que genera una tabla de conversión de presiones entre psi (libras por 
 ## Integrantes
 
 - BARBÁS, SOFÍA
-- ESCOBAR FIGUERA, KARLENE ISABEL DEL VALLE
+- ESCOBAR, KARLENE
 - MACCIO, SANTINO NAZARENO
 - MARESCO, LUCIANO GASTON
 - PATIÑO PARRA, JULIO ENRIQUE
@@ -32,6 +32,6 @@ Programa que genera una tabla de conversión de presiones entre psi (libras por 
 ## Especificaciones técnicas
 
 - **Compilador:** GCC
-- **Estándar C:** C18
+- **Estándar C:** C23
 - **Flags:** `-std=c18 -Wall -Wextra -pedantic`
 - **Executable:** `prog.exe`
