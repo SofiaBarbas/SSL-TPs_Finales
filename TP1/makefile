@@ -24,7 +24,7 @@ conversion.o: conversion.c conversion.h
 	$(CC) $(CFLAGS) conversion.c -o conversion.o
 
 clean:
-	rm -f programa *.o *.i
+	rm -f programa *.o
 
 run: programa
 	./programa
