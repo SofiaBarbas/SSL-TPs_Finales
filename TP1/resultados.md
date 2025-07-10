@@ -43,3 +43,52 @@ tabla.c:12:5: warning: implicit declaration of function ‘printf’
 
 Comentario:
 `printf` no está declarado porque falta el encabezado `stdio.h`. El compilador lo detecta como un error al estar activado `-Werror`.
+
+---
+
+# Prueba 4: Compilación sin tabla.c
+
+## Comando ejecutado:
+```bash
+gcc -std=c18 -Wall -Wextra -pedantic -o prog main.c conversion.c
+```
+
+## Resultado:
+```bash
+/usr/bin/ld: /tmp/ccczGvkQ.o: en la función `main':
+main.c:(.text+0xb1): undefined reference to `armarTabla'
+collect2: error: ld returned 1 exit status
+```
+
+## Comentario:
+El error es de vinculación. `main.c` depende de la función `armarTabla`, que está definida en `tabla.c`. Al no compilar ese archivo, el enlazador no puede resolver esa referencia.
+
+---
+# Prueba 5: Compilación de conversion.c por separado
+
+## Comando ejecutado:
+```bash
+gcc -std=c18 -Wall -Wextra -pedantic -c conversion.c
+```
+
+## Resultado:
+```bash
+(Sin errores ni advertencias)
+```
+
+## Comentario:
+La unidad de compilación `conversion.c` se puede compilar sin errores por separado, generando un archivo objeto (`conversion.o`), lo que indica que sus dependencias están bien resueltas.
+
+---
+# Prueba 6: Generación del archivo preprocesado conversion.i
+
+## Comando ejecutado:
+```bash
+gcc -E conversion.c -o conversion.i
+```
+
+## Resultado:
+Se genera el archivo `conversion.i` con el contenido del archivo `conversion.c` ya preprocesado (resueltos los includes, macros, etc.).
+
+## Comentario:
+Este archivo permite ver el código resultante tras la etapa de preprocesamiento, útil para depuración avanzada y análisis del flujo de compilación.
