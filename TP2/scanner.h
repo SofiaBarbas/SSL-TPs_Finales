@@ -2,9 +2,5 @@
 #define SCANNER_H
 
 // Funciones 
-void escanear(void);
-void lexema(*cadena);
-void clasificarLexema(*cadena);
-void detectarError(*cadena);
-
+// esto lo hacemos al final porque no sabemos cuantas funciones vamos a tener
 #endif
