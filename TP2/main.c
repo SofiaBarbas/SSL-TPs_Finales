@@ -1,16 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "scanner.c"
+#include "scanner.h" //Antes estaba el scanner.c
 
 int main(int argc, char *argv[]) {
 
-    if (argc != 3 ) {
-        printf("Esta escrito mal comando para ejecutar el main.c", argv[0]);
-        return 1;
+    int token;
+    while ((token = scanner(stdin)) != FDT) {
     }
-
-    escanear();
-
     return 0;
 
 }

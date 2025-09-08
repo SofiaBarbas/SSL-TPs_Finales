@@ -1,4 +1,6 @@
 #include "scanner.h"
+#include <stdio.h>
+
 
 #define L 0
 #define D 1
@@ -17,13 +19,39 @@
 #define FDT 14
 #define OTRO 15
 
-int tabla [18][16]; //la tabla serian 18 estados y 16 clases de caracter 
-int estadosTerminales [14] = {2,4,5,6,7,8,9,10,11,12,13,15,16,17};
+// Valores de los errores
+#define ERROR_COMUN 16
+#define ERROR_ASIGNACION 17
+#define ERROR_CONSTANTE 18
+
+int tabla [18][16]= { 
+    {1, 3, 5, 6, 7, 8, 9, 10,11,12,13,14,17,0, 16,17},     //0-
+    {1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 },     //1
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //2+
+    {17, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4},     //3 
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //4+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //5+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //6+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //7+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //8+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //9+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //10+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //11+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //12+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //13+
+    {17,17,17,17,17,17,15,17,17,17,17,17,17,17,17,17},     //14
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //15+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //16+
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //17
+};
+//la tabla serian 18 estados y 16 clases de caracter
+
+int estadosTerminales [13] = {2,4,5,6,7,8,9,10,11,12,13,15,16}; //el 17 estaba pero no es
 
 char lexema[256]; //aqui podemos ir guardando el lexema que vamos formando
 int  posicionLexema = 0;    // índice actual
 
-int scanner(FILE *archivo){
+int scanner(FILE* archivo){
     int caracterActual; //lo coloque int porque puede ser cualquier ASCII o EOF
     int estadoActual = 0; // estado inicial
     int estadoPrevio = 0;
@@ -58,7 +86,7 @@ int scanner(FILE *archivo){
 
     //el estado de error es 17 .
     if (estadoActual == 17) {
-        // Distingo el tipo de error usando el estado
+        // Distingue el tipo de error usando el estado
         return tipoDeError(estadoPrevio, caracterActual);
     }
 
@@ -72,7 +100,7 @@ int funcionDeTransicion(int estadoActual, int caracter)
 }
 
 
-void concatenarLexema(int caracter  ) 
+void concatenarLexema(int caracter) 
 {
     if (caracter == EOF) return;
 
@@ -145,4 +173,58 @@ int tipoDeCaracter(int caracter) {
         case '#': return NUMERAL;              
         default:  return isspace(caracter) ? ESP : OTRO;
     }
+}
+
+// Nuevas funciones 
+
+void clasificarErrores(int tipoError, int estadoActual, char* lexema){
+    if (estadoActual == 99) {
+        switch (tipoError) {
+            case ERROR_ASIGNACION:
+                printf("Error en asignación solo vino '<'\n");
+                break;
+            case ERROR_CONSTANTE:
+                printf("Error de constante '%s'\n", lexema);
+                break;
+            default:
+                printf("Error general '%s'\n", lexema);
+                break;
+        }
+        return tipoError;
+    }
+}
+
+void clasificarIdentficador(char* lexema){
+    if(esIdentficador(lexema)){
+        printf("Identficador '%s'\n", lexema);
+    }
+    if(esContante(lexema)){
+        printf("Constante '%s'\n", lexema);
+    }
+}
+
+bool esIdentificador(char* lexema){
+    if (cadena[0] == '\0' || !isalpha(cadena[0])) {
+        return false;
+    }
+    for (int i = 1; cadena[i] != '\0'; i++) {
+        if (!isalnum(cadena[i])) {
+            return false;
+        }
+    }
+    for (int i = 1; cadena[i] != '\0'; i++) {
+        if (!isalnum(cadena[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool esConstante(const char* cadena) {
+    for (int i = 0; cadena[i] != '\0'; i++) {
+        if (!isdigit(cadena[i])) {
+            return false; 
+        }
+    }
+    return true;
 }
