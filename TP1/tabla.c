@@ -21,7 +21,7 @@ void armarTabla(float valorInicial, float valorFinal, float incremento){
         printf("| %.1f | %.3f |\n", valorI, valorIDOS);
     }
 
-    /* printf("| %4s | %7s |\n", "psi ", "kpa");
+    printf("| %4s | %7s |\n", "psi ", "kpa");
     printf("| %4s | %7s |\n", valorI, valorIDOS);
     if(increCantidad == 0){
         float incremento = 1;
@@ -46,5 +46,5 @@ void armarTabla(float valorInicial, float valorFinal, float incremento){
             printf("| %4s | %7s |\n", valorI, valorIDOS);
             }
         }
-    } */
+    } 
 }
