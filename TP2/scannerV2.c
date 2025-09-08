@@ -1,6 +1,7 @@
 #include "scanner.h"
 #include <stdio.h>
-
+#include <stdbool.h>
+#include <ctype.h>
 
 #define L 0
 #define D 1
@@ -42,11 +43,11 @@ int tabla [18][16]= {
     {17,17,17,17,17,17,15,17,17,17,17,17,17,17,17,17},     //14
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //15+
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //16+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //17
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //17, deducimos que es 17+
 };
 //la tabla serian 18 estados y 16 clases de caracter
 
-int estadosTerminales [13] = {2,4,5,6,7,8,9,10,11,12,13,15,16}; //el 17 estaba pero no es
+int estadosTerminales [14] = {2,4,5,6,7,8,9,10,11,12,13,15,16,17}; //el 17 estaba pero no es
 
 char lexema[256]; //aqui podemos ir guardando el lexema que vamos formando
 int  posicionLexema = 0;    // índice actual
@@ -130,9 +131,9 @@ bool estadoFinal(int estadoActual)
     return esMiembro(estadosTerminales, 14, estadoActual);
 }
 
-bool esMiembro(int arr[], int tamaño, int elemento) 
+bool esMiembro(int arr[], int tamanio, int elemento) 
 {
-    for (int i = 0; i < tamaño; i++) {
+    for (int i = 0; i < tamanio; i++) {
         if (arr[i] == elemento) {
             return true;
         }
@@ -177,21 +178,19 @@ int tipoDeCaracter(int caracter) {
 
 // Nuevas funciones 
 
-void clasificarErrores(int tipoError, int estadoActual, char* lexema){
-    if (estadoActual == 99) {
-        switch (tipoError) {
-            case ERROR_ASIGNACION:
-                printf("Error en asignación solo vino '<'\n");
-                break;
-            case ERROR_CONSTANTE:
-                printf("Error de constante '%s'\n", lexema);
-                break;
-            default:
-                printf("Error general '%s'\n", lexema);
-                break;
-        }
-        return tipoError;
+int clasificarErrores(int tipoError, const char* lexema){
+    switch (tipoError) {
+        case ERROR_ASIGNACION:
+            fprintf(stderr, "ERROR_ASIGNACION: vino '<' sin '-'\n");
+            break;
+        case ERROR_CONSTANTE:
+            fprintf(stderr, "ERROR_CONSTANTE: \"%s\"\n", lexema);
+            break;
+        default:
+            fprintf(stderr, "ERROR_COMUN: \"%s\"\n", lexema);
+            break;
     }
+    return tipoError;
 }
 
 void clasificarIdentficador(char* lexema){
