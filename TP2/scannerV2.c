@@ -194,25 +194,20 @@ int clasificarErrores(int tipoError, const char* lexema){
 }
 
 void clasificarIdentficador(char* lexema){
-    if(esIdentficador(lexema)){
+    if(esIdentificador(lexema)){
         printf("Identficador '%s'\n", lexema);
     }
-    if(esContante(lexema)){
+    if(esConstante(lexema)){
         printf("Constante '%s'\n", lexema);
     }
 }
 
 bool esIdentificador(char* lexema){
-    if (cadena[0] == '\0' || !isalpha(cadena[0])) {
+    if (lexema[0] == '\0' || !isalpha(lexema[0])) {
         return false;
     }
-    for (int i = 1; cadena[i] != '\0'; i++) {
-        if (!isalnum(cadena[i])) {
-            return false;
-        }
-    }
-    for (int i = 1; cadena[i] != '\0'; i++) {
-        if (!isalnum(cadena[i])) {
+    for (int i = 1; lexema[i] != '\0'; i++) {
+        if (!isalnum(lexema[i])) {
             return false;
         }
     }
