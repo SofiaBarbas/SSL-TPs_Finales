@@ -4,7 +4,6 @@
 
 int main(int argc, char *argv[]) {
 
-    
     int token;
     while ((token = scanner(stdin)) != FDT) {
     }
