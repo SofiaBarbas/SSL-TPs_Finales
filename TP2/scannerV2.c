@@ -66,18 +66,24 @@ int scanner(FILE* archivo){
     estadoActual = funcionDeTransicion(estadoActual, caracterActual); //avanzo con el primer caracter
     concatenarLexema(caracterActual); // concateno el primer caracter
 
-    while (!estadoFinal(estadoActual) && estadoActual != 99) { //hago un bucle para que mientras no este en el estado final y no haya error
-        estadoPrevio = estadoActual;
-        caracterActual = fgetc(archivo); //leo el siguiente caracter
-        estadoActual = funcionDeTransicion(estadoActual, caracterActual); //actualizo el estado 
+    while (!estadoFinal(estadoActual) && estadoActual != 99) {
+    estadoPrevio = estadoActual;
+    caracterActual = fgetc(archivo);
+    estadoActual = funcionDeTransicion(estadoActual, caracterActual);
 
-        if (estadoFinal(estadoActual)) { //si es estado final, devuelvo el flujo
-            devolverFlujo(estadoActual, caracterActual, archivo);
-        } else {
-            //pertenece al lexema
+    if (estadoFinal(estadoActual)) {
+        // Si el final es por ERROR (17), el símbolo culpable aún no está en el lexema.
+        // Agregalo para que main pueda distinguirlo de FDT.
+        if (estadoActual == 17 && caracterActual != EOF && !isspace(caracterActual)) {
             concatenarLexema(caracterActual);
         }
+        devolverFlujo(estadoActual, caracterActual, archivo);
+    } else {
+        concatenarLexema(caracterActual);
     }
+    }
+
+
 
     //con esta funcion manejamos los errores
     if (estadoActual == 99) {
@@ -116,15 +122,12 @@ void concatenarLexema(int caracter)
 void devolverFlujo(int estadoFinalAlcanzado, int caracter, FILE* archivo) 
 {
     if ((estadoFinalAlcanzado == 2 || estadoFinalAlcanzado == 4) && caracter != EOF) {
-
-        ungetc(caracter, archivo); //el ultimo simbolo no pertenece al token
-
-        if (posicionLexema > 0) {  // quitarlo del lexema
-            posicionLexema--;
-            lexema[posicionLexema] = '\0';
-        }
+        // Este caracter NO pertenece al token: se devuelve al flujo…
+        ungetc(caracter, archivo);
+        // …y NO se toca el lexema (no hay nada que “deshacer”).
     }
 }
+
 
 bool estadoFinal(int estadoActual)
 {

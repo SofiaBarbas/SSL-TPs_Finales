@@ -3,23 +3,25 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-/* // Constantes para los estados finales (lo que devuelve scanner())
-#define IDENTIFICADOR_ESTADO 2
-#define CONSTANTE_ESTADO 4
-#define PARENTESIS_ABRE_ESTADO 5
-#define PARENTESIS_CIERRA_ESTADO 6
-#define COMA_ESTADO 7
-#define PUNTO_ESTADO 8
-#define MENOS_ESTADO 9
-#define MAS_ESTADO 10
-#define ASTERISCO_ESTADO 11
-#define BARRA_ESTADO 12
-#define PORCIENTO_ESTADO 13
-#define ASIGNACION_ESTADO 15
-#define FDT_ESTADO 16
-#define ERROR_COMUN_ESTADO 16
-#define ERROR_ASIGNACION_ESTADO 17
-#define ERROR_CONSTANTE_ESTADO 18 */
+enum {
+    T_IDENT = 100,
+    T_CONST,
+    T_PAR_ABRE,
+    T_PAR_CIERRA,
+    T_COMA,
+    T_PUNTO,
+    T_MENOS,
+    T_MAS,
+    T_MULT,
+    T_DIV,
+    T_MOD,
+    T_ASIGN,
+    T_FDT,        // ← ESTE es el que usás en main
+    // Errores
+    E_COMUN,
+    E_ASIGN,
+    E_CONST
+};
 
 int scanner(FILE* archivo);
 
