@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-// Constantes para los estados finales (lo que devuelve scanner())
+/* // Constantes para los estados finales (lo que devuelve scanner())
 #define IDENTIFICADOR_ESTADO 2
 #define CONSTANTE_ESTADO 4
 #define PARENTESIS_ABRE_ESTADO 5
@@ -19,7 +19,7 @@
 #define FDT_ESTADO 16
 #define ERROR_COMUN_ESTADO 16
 #define ERROR_ASIGNACION_ESTADO 17
-#define ERROR_CONSTANTE_ESTADO 18
+#define ERROR_CONSTANTE_ESTADO 18 */
 
 int scanner(FILE* archivo);
 
@@ -31,7 +31,6 @@ bool esMiembro(int arr[], int tamanio, int elemento);
 int tipoDeError(int estadoActual, int caracter);
 int tipoDeCaracter(int caracter);
 int clasificarErrores(int tipoError, const char* lexema);
-void clasificarIdentificador(char* lexema);
 bool esIdentificador(char* lexema);
 bool esConstante(const char* cadena);
 void clasificarCaracterEspecial(char c);

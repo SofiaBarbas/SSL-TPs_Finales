@@ -4,7 +4,7 @@ void scanner(void){
     char lexema[100];
 
     while(){
-        
+
     }
 
 }
@@ -131,4 +131,3 @@ void errorGeneral(char* lexema){
 void errorDeAsignacion(char* lexema){
     printf("Error en asignación '%s'\n", lexema);
 }
-
