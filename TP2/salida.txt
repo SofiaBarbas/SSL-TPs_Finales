@@ -1,0 +1,8 @@
+Identficador 'program'
+Identficador 'tota'
+Identficador 'enter'
+Identficador 'var'
+Punto '.'
+Identficador 'enter'
+Identficador 'var'
+Punto '.'

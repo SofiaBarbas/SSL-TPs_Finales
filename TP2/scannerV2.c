@@ -64,13 +64,17 @@ int scanner(FILE* archivo){
     caracterActual = fgetc(archivo); //leo el primer caracter del archivo
     estadoPrevio = 0;
     estadoActual = funcionDeTransicion(estadoActual, caracterActual); //avanzo con el primer caracter
+
+
+    if (estadoActual == FDT) return FDT; 
+
     concatenarLexema(caracterActual); // concateno el primer caracter
 
     while (!estadoFinal(estadoActual) && estadoActual != 99) { //hago un bucle para que mientras no este en el estado final y no haya error
         estadoPrevio = estadoActual;
         caracterActual = fgetc(archivo); //leo el siguiente caracter
         estadoActual = funcionDeTransicion(estadoActual, caracterActual); //actualizo el estado 
-
+        if (estadoActual == FDT) return FDT; // Cortar inmediatamente si se detecta fin de texto
         if (estadoFinal(estadoActual)) { //si es estado final, devuelvo el flujo
             devolverFlujo(estadoActual, caracterActual, archivo);
         } else {
@@ -79,18 +83,19 @@ int scanner(FILE* archivo){
         }
     }
 
-    //con esta funcion manejamos los errores
-    if (estadoActual == 99) {
+    // Clasificar los errores en Error General o Error de asignación 
+    if (estadoActual == 99 || estadoActual == 17) {
         int tipoError = tipoDeError(estadoActual, caracterActual);
+        clasificarErrores(tipoError, lexema);
         return tipoError;
     }
 
-    //el estado de error es 17 .
-    if (estadoActual == 17) {
-        // Distingue el tipo de error usando el estado
-        return tipoDeError(estadoPrevio, caracterActual);
+    // Clasificar el identificador en Constante o Identificador
+    // O clasificarlo el caracter especial detectado
+    if (estadoActual == 2) clasificarIdentificador(lexema);
+    else if (estadoActual >= 5 && estadoActual <= 13) {
+        clasificarCaracterEspecial(lexema[0]);
     }
-
     return estadoActual;
 }
 
@@ -193,26 +198,26 @@ int clasificarErrores(int tipoError, const char* lexema){
     return tipoError;
 }
 
-void clasificarIdentficador(char* lexema){
-    if(esIdentficador(lexema)){
+void clasificarIdentificador(char* lexema){
+    if(esIdentificador(lexema)){
         printf("Identficador '%s'\n", lexema);
     }
-    if(esContante(lexema)){
+    if(esConstante(lexema)){
         printf("Constante '%s'\n", lexema);
     }
 }
 
 bool esIdentificador(char* lexema){
-    if (cadena[0] == '\0' || !isalpha(cadena[0])) {
+    if (lexema[0] == '\0' || !isalpha(lexema[0])) {
         return false;
     }
-    for (int i = 1; cadena[i] != '\0'; i++) {
-        if (!isalnum(cadena[i])) {
+    for (int i = 1; lexema[i] != '\0'; i++) {
+        if (!isalnum(lexema[i])) {
             return false;
         }
     }
-    for (int i = 1; cadena[i] != '\0'; i++) {
-        if (!isalnum(cadena[i])) {
+    for (int i = 1; lexema[i] != '\0'; i++) {
+        if (!isalnum(lexema[i])) {
             return false;
         }
     }
@@ -226,4 +231,20 @@ bool esConstante(const char* cadena) {
         }
     }
     return true;
+}
+
+void clasificarCaracterEspecial(char c) {
+    switch(c) {
+        case '(': printf("Paréntesis que abre '%c'\n", c); break;
+        case ')': printf("Paréntesis que cierra '%c'\n", c); break;
+        case '.': printf("Punto '%c'\n", c); break;
+        case ',': printf("Coma '%c'\n", c); break;
+        case '<': printf("Menor '%c'\n", c); break;
+        case '-': printf("Menos '%c'\n", c); break;
+        case '*': printf("Multiplicación '%c'\n", c); break;
+        case '+': printf("Más '%c'\n", c); break;
+        case '/': printf("División '%c'\n", c); break;
+        case '#': printf("Numeral '%c'\n", c); break;
+        case '%': printf("Porcentaje '%c'\n", c); break;
+    }
 }

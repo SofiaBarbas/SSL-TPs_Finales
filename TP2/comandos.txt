@@ -2,7 +2,7 @@ Compilar
 gcc main.c -o main
 
 Ejecutar comando
-./main < entrada.txt > salida.txt
+.\main < entrada.txt > salida.txt
 
 
 Si usas solamente stdin y stdout

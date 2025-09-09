@@ -13,9 +13,10 @@ bool esMiembro(int arr[], int tamanio, int elemento);
 int tipoDeError(int estadoActual, int caracter);
 int tipoDeCaracter(int caracter);
 int clasificarErrores(int tipoError, const char* lexema);
-void clasificarIdentficador(char* lexema);
+void clasificarIdentificador(char* lexema);
 bool esIdentificador(char* lexema);
 bool esConstante(const char* cadena);
+void clasificarCaracterEspecial(char c);
 
 extern char lexema[256];
 extern int posicionLexema;
