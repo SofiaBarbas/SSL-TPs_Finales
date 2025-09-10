@@ -22,7 +22,7 @@
 #define ERROR_ASIGNACION 201
 #define ERROR_CONSTANTE 202
 
-int tabla [18][16]= { 
+int tabla [19][16]= { 
     {1, 3, 5, 6, 7, 8, 9, 10,11,12,13,14,17,0, 16,17},     //0-
     {1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 },     //1
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //2+
@@ -40,11 +40,12 @@ int tabla [18][16]= {
     {17,17,17,17,17,17,15,17,17,17,17,17,17,17,17,17},     //14
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //15+
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //16+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //17, deducimos que es 17+
+    {18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18},     // 17
+    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,16,18},     // 18
 };
 //la tabla serian 18 estados y 16 clases de caracter
 
-int estadosTerminales [13] = {2,4,5,6,7,8,9,10,11,12,13,15,16}; //el 17 estaba pero no es
+int estadosTerminales[14] = {2,4,5,6,7,8,9,10,11,12,13,15,16,18};
 
 char lexema[256]; //aqui podemos ir guardando el lexema que vamos formando
 int  posicionLexema = 0;    // índice actual
@@ -69,8 +70,6 @@ int scanner(FILE* archivo) {
         estadoActual = funcionDeTransicion(estadoActual, caracterActual);
 
         if (estadoFinal(estadoActual)) {
-            // Si el final es por ERROR (17), el símbolo culpable aún no está en el lexema.
-            // Agregalo para que main pueda distinguirlo de FDT.
             if (estadoActual == 17 && caracterActual != EOF && !isspace(caracterActual)) {
                 concatenarLexema(caracterActual);
             }
@@ -83,7 +82,6 @@ int scanner(FILE* archivo) {
     //con esta funcion manejamos los errores
     if (estadoActual == 99) {
         ungetc(caracterActual, archivo); //devuelvo el caracter que no me sirvio
-        
         int tipoError = tipoDeError(estadoPrevio, caracterActual);  
         return tipoError;
     }
@@ -165,5 +163,28 @@ int tipoDeCaracter(int caracter) {
         case '<': return MENOR;               
         case '#': return NUMERAL;              
         default:  return isspace(caracter) ? ESP : OTRO;
+    }
+}
+
+void imprimir(int token, const char *lexema) {
+    switch (token) {
+        case 2:  printf("Identificador '%s'\n", lexema); break;
+        case 4:  printf("Constante '%s'\n", lexema); break;
+        case 5:  printf("Paréntesis que abre '('\n"); break;
+        case 6:  printf("Paréntesis que cierra ')'\n"); break;
+        case 7:  printf("Coma ','\n"); break;
+        case 8:  printf("Punto '.'\n"); break;
+        case 9:  printf("Menos '-'\n"); break;
+        case 10: printf("Más '+'\n"); break;
+        case 11: printf("Multiplicación '*'\n"); break;
+        case 12: printf("Barra '/'\n"); break;
+        case 13: printf("Por ciento '%%'\n"); break;
+        case 15: printf("Asignación '<-'\n"); break;
+
+        case 200: printf("Error general \'%s\'\n", lexema); break;          // ERROR_COMUN
+        case 201: printf("Error en asignación solo vino '<'\n"); break;     // ERROR_ASIGNACION
+        case 202: printf("Error de constante \'%s\'\n", lexema); break;     // ERROR_CONSTANTE
+
+        default: break;
     }
 }

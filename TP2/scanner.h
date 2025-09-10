@@ -37,10 +37,10 @@ int clasificarErrores(int tipoError, const char* lexema);
 bool esIdentificador(char* lexema);
 bool esConstante(const char* cadena);
 void clasificarCaracterEspecial(char c);
+void imprimir(int token, const char *lexema);
 
-/*
 extern char lexema[256];
 extern int posicionLexema;
-extern int estadosTerminales[13];*/
+extern int estadosTerminales[14];
 
 #endif
