@@ -3,7 +3,7 @@
 CC = gcc
 
 # Opciones del compilador
-CFLAGS = -g -Wall -c -pedantic-errors -std=c23
+CFLAGS = -g -Wall -c -pedantic-errors -std=c2x
 
 #Objetivos
 .PHONY: all clean run
