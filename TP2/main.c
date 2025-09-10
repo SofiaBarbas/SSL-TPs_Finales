@@ -3,11 +3,25 @@
 #include "scanner.h"
 
 extern char lexema[256];
+static void imprimir(int token, const char *lexema);
 
-static void imprimir(int tk, const char *lx) {
-    switch (tk) {
-        case 2:  printf("Identificador '%s'\n", lx); break;
-        case 4:  printf("Constante '%s'\n", lx); break;
+int main(void) {
+    for (;;) {
+        int token = scanner(stdin);
+
+        if (token == 16) { // FDT
+            break;
+        }
+
+        imprimir(token, lexema);
+    }
+    return 0;
+}
+
+static void imprimir(int token, const char *lexema) {
+    switch (token) {
+        case 2:  printf("Identificador '%s'\n", lexema); break;
+        case 4:  printf("Constante '%s'\n", lexema); break;
         case 5:  printf("Paréntesis que abre '('\n"); break;
         case 6:  printf("Paréntesis que cierra ')'\n"); break;
         case 7:  printf("Coma ','\n"); break;
@@ -16,31 +30,13 @@ static void imprimir(int tk, const char *lx) {
         case 10: printf("Más '+'\n"); break;
         case 11: printf("Multiplicación '*'\n"); break;
         case 12: printf("Barra '/'\n"); break;
-        case 13: printf("Por ciento '%'\n"); break;
+        case 13: printf("Por ciento '%%'\n"); break;
         case 15: printf("Asignación '<-'\n"); break;
-        case 17: printf("Error en asignación solo vino '<'\n"); break;
-        case 18: printf("Error de constante \"%s\"\n", lx); break;
+
+        case 200: printf("Error general \"%s\"\n", lexema); break;          // ERROR_COMUN
+        case 201: printf("Error en asignación solo vino '<'\n"); break; // ERROR_ASIGNACION
+        case 202: printf("Error de constante \"%s\"\n", lexema); break;     // ERROR_CONSTANTE
+
         default: break;
     }
-}
-
-int main(void) {
-    for (;;) {
-        int tk = scanner(stdin);
-
-        if (tk == 16) {
-            // 16 puede ser FDT o Error general según tu implementación
-            if (lexema[0] == '\0') {
-                // Fin de texto verdadero
-                break;
-            } else {
-                // Error general (símbolo no válido)
-                printf("Error general \"%s\"\n", lexema);
-                continue;
-            }
-        }
-
-        imprimir(tk, lexema);
-    }
-    return 0;
 }

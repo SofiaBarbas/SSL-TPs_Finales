@@ -2,6 +2,7 @@
 #define SCANNER_H
 #include <stdio.h>
 #include <stdbool.h>
+#include <ctype.h>
 
 enum {
     T_IDENT = 100,
@@ -37,8 +38,9 @@ bool esIdentificador(char* lexema);
 bool esConstante(const char* cadena);
 void clasificarCaracterEspecial(char c);
 
+/*
 extern char lexema[256];
 extern int posicionLexema;
-extern int estadosTerminales[14];
+extern int estadosTerminales[13];*/
 
 #endif
