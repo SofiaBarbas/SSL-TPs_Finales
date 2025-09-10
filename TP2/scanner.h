@@ -19,7 +19,7 @@ enum {
     T_ASIGN,
     T_FDT,        // ← ESTE es el que usás en main
     // Errores
-    E_COMUN,
+    E_COMUN = 200,
     E_ASIGN,
     E_CONST
 };

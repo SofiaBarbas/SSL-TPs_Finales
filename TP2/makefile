@@ -1,8 +1,9 @@
+#Si o si hay que correr el makefile con la git bash sino me tira error 
 # Compilador
 CC = gcc
 
 # Opciones del compilador
-CFLAGS = -g -Wall -c -pedantic-errors -std=c2x
+CFLAGS = -g -Wall -c -pedantic-errors -std=c23
 
 #Objetivos
 .PHONY: all clean run
@@ -21,7 +22,7 @@ scanner.o: scanner.c scanner.h
 	$(CC) $(CFLAGS) scanner.c -o scanner.o
 
 clean:
-	$(RM) -f scanner_app *.o salida.txt
+	rm -f scanner_app *.o salida.txt
 
 
 run: scanner_app

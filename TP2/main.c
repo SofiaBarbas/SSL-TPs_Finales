@@ -3,20 +3,6 @@
 #include "scanner.h"
 
 extern char lexema[256];
-static void imprimir(int token, const char *lexema);
-
-int main(void) {
-    for (;;) {
-        int token = scanner(stdin);
-
-        if (token == 16) { // FDT
-            break;
-        }
-
-        imprimir(token, lexema);
-    }
-    return 0;
-}
 
 static void imprimir(int token, const char *lexema) {
     switch (token) {
@@ -33,10 +19,24 @@ static void imprimir(int token, const char *lexema) {
         case 13: printf("Por ciento '%%'\n"); break;
         case 15: printf("Asignación '<-'\n"); break;
 
-        case 200: printf("Error general \"%s\"\n", lexema); break;          // ERROR_COMUN
-        case 201: printf("Error en asignación solo vino '<'\n"); break; // ERROR_ASIGNACION
-        case 202: printf("Error de constante \"%s\"\n", lexema); break;     // ERROR_CONSTANTE
+        case 200: printf("Error general \'%s\'\n", lexema); break;          // ERROR_COMUN
+        case 201: printf("Error en asignación solo vino '<'\n"); break;     // ERROR_ASIGNACION
+        case 202: printf("Error de constante \'%s\'\n", lexema); break;     // ERROR_CONSTANTE
 
         default: break;
     }
 }
+
+int main(void) {
+    for (;;) {
+        int token = scanner(stdin);
+
+        if (token == 16) { // FDT
+            break;
+        }
+
+        imprimir(token, lexema);
+    }
+    return 0;
+}
+

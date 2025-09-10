@@ -26,7 +26,7 @@ int tabla [18][16]= {
     {1, 3, 5, 6, 7, 8, 9, 10,11,12,13,14,17,0, 16,17},     //0-
     {1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 },     //1
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //2+
-    {17, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4},     //3 
+    {4, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4},     //3 
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //4+
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //5+
     {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //6+
@@ -49,7 +49,7 @@ int estadosTerminales [13] = {2,4,5,6,7,8,9,10,11,12,13,15,16}; //el 17 estaba p
 char lexema[256]; //aqui podemos ir guardando el lexema que vamos formando
 int  posicionLexema = 0;    // índice actual
 
-int scanner(FILE* archivo){
+int scanner(FILE* archivo) {
     int caracterActual; //lo coloque int porque puede ser cualquier ASCII o EOF
     int estadoActual = 0; // estado inicial
     int estadoPrevio = 0;
@@ -82,14 +82,10 @@ int scanner(FILE* archivo){
 
     //con esta funcion manejamos los errores
     if (estadoActual == 99) {
+        ungetc(caracterActual, archivo); //devuelvo el caracter que no me sirvio
+        
         int tipoError = tipoDeError(estadoPrevio, caracterActual);  
         return tipoError;
-    }
-
-    //el estado de error es 17 .
-    if (estadoActual == 17) {
-        // Distingue el tipo de error usando el estado
-        return tipoDeError(estadoPrevio, caracterActual);
     }
 
     return estadoActual;
@@ -137,15 +133,15 @@ bool esMiembro(int arr[], int tamanio, int elemento)
     return false; 
 }
 
-int tipoDeError(int estadoActual, int caracter) {
-    // Error de constante: estabas en estado 3 (constante) y apareció letra
-    if (estadoActual == 3 && isalpha(caracter)) {
-        return ERROR_CONSTANTE;
+int tipoDeError(int estadoPrevio, int caracter) {
+    // Si el lexema empieza con '<' y NO es '<-' => error de asignación
+    if (lexema[0] == '<' && lexema[1] != '-') {
+        return ERROR_ASIGNACION;
     }
 
-    // Error de asignación: estabas en 14 (después de '<') y no vino '-'
-    if (estadoActual == 14 && caracter != '-') {
-        return ERROR_ASIGNACION;
+    // Si querés mantener "error de constante":
+    if (estadoPrevio == 3 && isalpha(caracter)) {
+        return ERROR_CONSTANTE;
     }
 
     // Cualquier otro símbolo inválido
