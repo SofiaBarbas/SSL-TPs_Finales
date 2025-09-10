@@ -116,19 +116,19 @@ void devolverFlujo(int estadoFinalAlcanzado, int caracter, FILE* archivo)
     }
 }
 
-bool estadoFinal(int estadoActual) 
-{ 
-    return esMiembro(estadosTerminales, 13, estadoActual); 
-} 
+bool estadoFinal(int estadoActual)
+{
+    return esMiembro(estadosTerminales, 13, estadoActual);
+}
 
-bool esMiembro(int arr[], int tamanio, int elemento) 
-{ 
-    for (int i = 0; i < tamanio; i++) { 
-        if (arr[i] == elemento) { 
-            return true; 
-        } 
-    } 
-    return false; 
+bool esMiembro(int arr[], int tamanio, int elemento)
+{
+    for (int i = 0; i < tamanio; i++) {
+        if (arr[i] == elemento) {
+            return true;
+        }
+    }
+    return false;
 }
 
 int tipoDeError(int estadoPrevio, int caracter) {
@@ -154,14 +154,14 @@ int tipoDeCaracter(int caracter) {
         case '(': return PARENTESIS_ABRE;
         case ')': return PARENTESIS_CIERRA;
         case ',': return COMA;
-        case '.': return PUNTO;               
+        case '.': return PUNTO;
         case '-': return MENOS;
         case '+': return MAS;
         case '*': return ASTERISCO;
         case '/': return BARRA;
         case '%': return PORCIENTO;
-        case '<': return MENOR;               
-        case '#': return NUMERAL;              
+        case '<': return MENOR;
+        case '#': return NUMERAL;
         default:  return isspace(caracter) ? ESP : OTRO;
     }
 }

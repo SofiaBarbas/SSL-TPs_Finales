@@ -4,26 +4,6 @@
 #include <stdbool.h>
 #include <ctype.h>
 
-enum {
-    T_IDENT = 100,
-    T_CONST,
-    T_PAR_ABRE,
-    T_PAR_CIERRA,
-    T_COMA,
-    T_PUNTO,
-    T_MENOS,
-    T_MAS,
-    T_MULT,
-    T_DIV,
-    T_MOD,
-    T_ASIGN,
-    T_FDT,        // ← ESTE es el que usás en main
-    // Errores
-    E_COMUN = 200,
-    E_ASIGN,
-    E_CONST
-};
-
 int scanner(FILE* archivo);
 
 int funcionDeTransicion(int estadoActual, int caracter);
