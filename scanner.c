@@ -168,3 +168,55 @@ int tipoDeCaracter(int caracter) {
     }
 }
 
+// Nuevas funciones del TP 3 que se agregan
+
+void match(enum token tok){
+    if(tok != prox_token())
+        error_sintactico(prox_token());
+    debo_scanear = true ; 
+}
+
+enum token prox_token(void){
+    if(debo_scanear){
+        token_actual = scanner();
+        while(token_actual es error o comentario){
+            if(token_actual es error)
+                print_error_lexico(token_actual);
+            token_actual = scanner();
+        }
+        debo_scanear = false;
+        if(token_actual es IDENTIFICADOR){
+            resultado = buscar(lexema, tabla_de_palabras_reservadas);
+            if(resultado implica que es palabra reservada)
+                corregir el valor de token_actual;
+        }
+    }
+    return token_actual;
+}
+
+// Nuevas funciones del TP 3 que se agregan
+
+void match(enum token tok){
+    if(tok != prox_token())
+        error_sintactico(prox_token());
+    debo_scanear = true ; 
+}
+
+enum token prox_token(void){
+    if(debo_scanear){
+        token_actual = scanner();
+        while(token_actual es error o comentario){
+            if(token_actual es error)
+                print_error_lexico(token_actual);
+            token_actual = scanner();
+        }
+        debo_scanear = false;
+        if(token_actual es IDENTIFICADOR){
+            resultado = buscar(lexema, tabla_de_palabras_reservadas);
+            if(resultado implica que es palabra reservada)
+                corregir el valor de token_actual;
+        }
+    }
+    return token_actual;
+}
+
