@@ -47,8 +47,8 @@ extern int posicionLexema;
 extern int estadosTerminales[14];
 
 // TP3 NUEVO AGREGADO
-void match(enum token tok);
-enum token prox_token(void);
+void match(token tok);
+token prox_token(void);
 extern bool debo_scanear;
 
 // Tabla de palabras reservadas y tokens

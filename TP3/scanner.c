@@ -178,7 +178,7 @@ void imprimirScan(int token, const char *lexema) {
 
 // Funciones nuevas del TP3
 
-void match(enum token tok){
+void match(token tok){
     if(tok != prox_token())
         error_sintactico(prox_token());
     debo_scanear = true ; 
