@@ -1,22 +1,5 @@
 #include "scanner.h"
 
-#define L 0
-#define D 1
-#define PARENTESIS_ABRE 2
-#define PARENTESIS_CIERRA 3
-#define COMA 4
-#define PUNTO 5
-#define MENOS 6
-#define MAS 7
-#define ASTERISCO 8
-#define BARRA 9
-#define PORCIENTO 10
-#define MENOR 11
-#define NUMERAL 12
-#define ESP 13
-#define FDT 14
-#define OTRO 15
-
 // Valores de los errores
 #define ERROR_COMUN 200
 #define ERROR_ASIGNACION 201
@@ -148,7 +131,7 @@ int tipoDeError(int estadoPrevio, int caracter) {
     return ERROR_COMUN;
 }
 
-int tipoDeCaracter(int caracter) {
+TipoCaracter tipoDeCaracter(int caracter) {
     if (caracter == EOF)        return FDT;
     if (isalpha(caracter))      return L;
     if (isdigit(caracter))      return D;

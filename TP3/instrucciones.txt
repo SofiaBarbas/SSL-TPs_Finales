@@ -1,0 +1,10 @@
+Complilar todos los programas 
+
+gcc main.c parser.c scanner.c -o tp3.exe
+
+Flujo de archivos de textos
+
+tp3.exe < entrada.txt > salida.txt
+tp3.exe < entradaok.txt > salidaok.txt
+tp3.exe < entradaerr.txt > salidaerr.txt
+

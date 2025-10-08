@@ -1,22 +1,5 @@
 #include "scanner.h"
 
-#define L 0
-#define D 1
-#define PARENTESIS_ABRE 2
-#define PARENTESIS_CIERRA 3
-#define COMA 4
-#define PUNTO 5
-#define MENOS 6
-#define MAS 7
-#define ASTERISCO 8
-#define BARRA 9
-#define PORCIENTO 10
-#define MENOR 11
-#define NUMERAL 12
-#define ESP 13
-#define FDT 14
-#define OTRO 15
-
 // Valores de los errores
 #define ERROR_COMUN 200
 #define ERROR_ASIGNACION 201
@@ -148,7 +131,7 @@ int tipoDeError(int estadoPrevio, int caracter) {
     return ERROR_COMUN;
 }
 
-int tipoDeCaracter(int caracter) {
+TipoCaracter tipoDeCaracter(int caracter) {
     if (caracter == EOF)        return FDT;
     if (isalpha(caracter))      return L;
     if (isdigit(caracter))      return D;
@@ -168,7 +151,32 @@ int tipoDeCaracter(int caracter) {
     }
 }
 
-// Nuevas funciones del TP 3 que se agregan
+// Imprimir mensajes del TP2 - MENSAJES DE ESCANER 
+
+void imprimirScan(int token, const char *lexema) {
+    switch (token) {
+        case 2:  printf("Identificador '%s'\n", lexema); break;
+        case 4:  printf("Constante '%s'\n", lexema); break;
+        case 5:  printf("Paréntesis que abre '('\n"); break;
+        case 6:  printf("Paréntesis que cierra ')'\n"); break;
+        case 7:  printf("Coma ','\n"); break;
+        case 8:  printf("Punto '.'\n"); break;
+        case 9:  printf("Menos '-'\n"); break;
+        case 10: printf("Más '+'\n"); break;
+        case 11: printf("Multiplicación '*'\n"); break;
+        case 12: printf("Barra '/'\n"); break;
+        case 13: printf("Por ciento '%%'\n"); break;
+        case 15: printf("Asignación '<-'\n"); break;
+
+        case 200: printf("Error general \'%s\'\n", lexema); break;          // ERROR_COMUN
+        case 201: printf("Error en asignación solo vino '<'\n"); break;     // ERROR_ASIGNACION
+        case 202: printf("Error de constante \'%s\'\n", lexema); break;     // ERROR_CONSTANTE
+
+        default: break;
+    }
+}
+
+// Funciones nuevas del TP3
 
 void match(enum token tok){
     if(tok != prox_token())
@@ -176,47 +184,44 @@ void match(enum token tok){
     debo_scanear = true ; 
 }
 
-enum token prox_token(void){
+enum token prox_token(void) {
     if(debo_scanear){
         token_actual = scanner();
-        while(token_actual es error o comentario){
-            if(token_actual es error)
+
+        while(token_actual >= 200 || token_actual == NUMERAL){
+            if(token_actual >= 200)
                 print_error_lexico(token_actual);
             token_actual = scanner();
         }
+
         debo_scanear = false;
-        if(token_actual es IDENTIFICADOR){
-            resultado = buscar(lexema, tabla_de_palabras_reservadas);
-            if(resultado implica que es palabra reservada)
-                corregir el valor de token_actual;
+
+        if(token_actual == IDENTIFICADOR){
+            int idx = buscar(lexema, palabraReservada, 5);
+            if(idx != -1){
+                token_actual = tokens_palabras_reservadas[idx];
+            }
         }
     }
     return token_actual;
 }
 
-// Nuevas funciones del TP 3 que se agregan
+void error_sintactico(int token){
 
-void match(enum token tok){
-    if(tok != prox_token())
-        error_sintactico(prox_token());
-    debo_scanear = true ; 
 }
 
-enum token prox_token(void){
-    if(debo_scanear){
-        token_actual = scanner();
-        while(token_actual es error o comentario){
-            if(token_actual es error)
-                print_error_lexico(token_actual);
-            token_actual = scanner();
-        }
-        debo_scanear = false;
-        if(token_actual es IDENTIFICADOR){
-            resultado = buscar(lexema, tabla_de_palabras_reservadas);
-            if(resultado implica que es palabra reservada)
-                corregir el valor de token_actual;
+void print_error_lexico(int token){
+
+}
+
+int buscar(char* lexema, const char* palabraReservada[], int cantidad) {
+    for(int i = 0; i < cantidad; i++) {
+        if(strcmp(lexema, palabraReservada[i]) == 0) {
+            return i; // índice de la palabra reservada
         }
     }
-    return token_actual;
+    return -1; // no es palabra reservada
 }
 
+
+// Imprimir mensajes del TP3 - MENSAJES DEL PARSER

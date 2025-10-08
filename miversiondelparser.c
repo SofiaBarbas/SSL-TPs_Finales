@@ -1,8 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "scanner.h"
+#include <stdbool.h>
+#include "parser.h"
 #include "scanner.h"
 
-main(){
-    return 0;
-}
