@@ -4,5 +4,6 @@
 #include "scanner.h"
 
 main(){
+    parser();
     return 0;
 }
