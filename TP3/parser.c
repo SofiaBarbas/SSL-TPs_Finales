@@ -3,7 +3,7 @@
 #include "scanner.h"
 #include "parser.h"
 
-
+Token token_actual;
 
 void parser(void) {
     programa();

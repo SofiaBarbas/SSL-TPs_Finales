@@ -1,4 +1,18 @@
 #include "scanner.h"
+#include <string.h>
+#include "parser.h"
+
+
+// Enum de las palabras reservadas
+token tokens_palabras_reservadas[] = { PROGRAMA, FIN, ENTERO, LEER, ESCRIBIR };
+
+// Arreglo de las palabras reservadas
+const char* nombres_palabras_reservadas[] = {
+    "programa", "fin", "entero", "leer", "escribir"
+};
+
+// Variable bool
+bool debo_scanear = true;
 
 // Valores de los errores
 #define ERROR_COMUN 200
@@ -177,34 +191,7 @@ void imprimirScan(int token, const char *lexema) {
 }
 
 // Funciones nuevas del TP3
-
-void match(token tok){
-    if(tok != prox_token())
-        error_sintactico(prox_token());
-    debo_scanear = true ; 
-}
-
-enum token prox_token(void) {
-    if(debo_scanear){
-        token_actual = scanner();
-
-        while(token_actual >= 200 || token_actual == NUMERAL){
-            if(token_actual >= 200)
-                print_error_lexico(token_actual);
-            token_actual = scanner();
-        }
-
-        debo_scanear = false;
-
-        if(token_actual == IDENTIFICADOR){
-            int idx = buscar(lexema, palabraReservada, 5);
-            if(idx != -1){
-                token_actual = tokens_palabras_reservadas[idx];
-            }
-        }
-    }
-    return token_actual;
-}
+// Imprimir mensajes del TP3 - MENSAJES DEL PARSER
 
 void error_sintactico(int token){
 
@@ -214,8 +201,38 @@ void print_error_lexico(int token){
 
 }
 
-int buscar(char* lexema, const char* palabraReservada[], int cantidad) {
-    for(int i = 0; i < cantidad; i++) {
+void match(token tok){
+    if(tok != prox_token())
+        error_sintactico(prox_token());
+    debo_scanear = true ; 
+}
+
+token prox_token(void) {
+    if(debo_scanear){
+        token_actual = scanner(stdin); 
+
+        while(token_actual >= 200 || token_actual == NUMERAL){
+            if(token_actual >= 200)
+                print_error_lexico(token_actual);
+            token_actual = scanner(stdin); 
+        }
+
+        debo_scanear = false;
+
+        if(token_actual == IDENTIFICADOR){
+            int idx = buscar(lexema, nombres_palabras_reservadas);
+            if(idx != -1){
+                token_actual = tokens_palabras_reservadas[idx];
+            }
+        }
+    }
+    return token_actual;
+}
+
+
+
+int buscar(char* lexema, const char* palabraReservada[]) {
+    for(int i = 0; i < 5; i++) {
         if(strcmp(lexema, palabraReservada[i]) == 0) {
             return i; // índice de la palabra reservada
         }
@@ -224,4 +241,3 @@ int buscar(char* lexema, const char* palabraReservada[], int cantidad) {
 }
 
 
-// Imprimir mensajes del TP3 - MENSAJES DEL PARSER

@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <ctype.h>
+#include "parser.h"
 
 typedef enum {
     L = 0,
@@ -46,10 +47,6 @@ extern char lexema[256];
 extern int posicionLexema;
 extern int estadosTerminales[14];
 
-// TP3 NUEVO AGREGADO
-void match(token tok);
-token prox_token(void);
-extern bool debo_scanear;
 
 // Tabla de palabras reservadas y tokens
 
@@ -66,6 +63,15 @@ typedef enum {
     CARACTERPUNTUACION
 } token;
 
-enum token tokens_palabras_reservadas[] = { PROGRAMA, FIN, ENTERO, LEER, ESCRIBIR };
+extern token tokens_palabras_reservadas[];
+
+// TP3 NUEVO AGREGADO
+void match(token tok);
+token prox_token(void);
+int buscar(char* lexema, const char* palabraReservada[]);
+void error_sintactico(int token);
+void print_error_lexico(int token);
+extern bool debo_scanear;
+
 
 #endif
