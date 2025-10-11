@@ -194,11 +194,41 @@ void imprimirScan(int token, const char *lexema) {
 // Imprimir mensajes del TP3 - MENSAJES DEL PARSER
 
 void error_sintactico(int token){
-
+    if (token >= 200 && token <= 202){
+        switch (token) {
+            case 200: printf("Error general \'%s\'\n", lexema); break;          // ERROR_COMUN
+            case 201: printf("Error en asignación solo vino '<'\n"); break;     // ERROR_ASIGNACION
+            case 202: printf("Error de constante \'%s\'\n", lexema); break;     // ERROR_CONSTANTE
+            default: break;
+        }
+    }
+    print_error_lexico(token, lexema, 1);
 }
 
-void print_error_lexico(int token){
+void print_error_lexico(int token, const char* lexema, int es_error) {
+    if (es_error) {
+        printf("Error Sintáctico, no se esperaba el token ");
+    }
 
+    switch (token) {
+        case T_IDENT:         printf("Identificador ('%s')", lexema); break;
+        case T_CONSTANTE:     printf("Constante ('%s')", lexema); break;
+        case T_PROGRAMA:      printf("Palabra reservada ('%s')", lexema); break;
+        case T_FIN:           printf("Palabra reservada ('%s')", lexema); break;
+        case T_ENTERO:        printf("Palabra reservada ('%s')", lexema); break;
+        case T_LEER:          printf("Palabra reservada ('%s')", lexema); break;
+        case T_ESCRIBIR:      printf("Palabra reservada ('%s')", lexema); break;
+        case T_ASIG:          printf("Asignación ('%s')", lexema); break;
+        case T_PUNTO:         printf("Punto ('%s')", lexema); break;
+        case T_COMA:          printf("Coma ('%s')", lexema); break;
+        case T_PA:            printf("Abrir paréntesis ('%s')", lexema); break;
+        case T_PC:            printf("Cerrar paréntesis ('%s')", lexema); break;
+        case T_MAS:           printf("Operador suma ('%s')", lexema); break;
+        case T_MENOS:         printf("Operador resta ('%s')", lexema); break;
+        default:break;
+    }
+
+    if (es_error) printf("\n");
 }
 
 void match(token tok){

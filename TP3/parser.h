@@ -4,12 +4,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include "scanner.h"
-typedef enum {
-    T_PROGRAMA = 1, T_ENTERO, T_LEER, T_ESCRIBIR, T_FIN,
-    T_IDENT, T_CONSTANTE,
-    T_PA, T_PC, T_COMA, T_PUNTO, T_ASIG, T_MAS, T_MENOS, T_POR, T_DIV, T_MOD, T_MENOR, T_NUMERAL,
-    T_FDT, T_DESCONOCIDO
-} Token;
 
 extern Token token_actual;
 
@@ -34,5 +28,34 @@ void programa();
 void listaSentencias();
 void sentencia();
 static void primaria(void);
+
+// Enum de tokens unificado
+
+typedef enum {
+    // Tokens léxicos
+    T_IDENTIFICADOR = 1,
+    T_CONSTANTE,
+    T_PROGRAMA,
+    T_FIN,
+    T_ENTERO,
+    T_LEER,
+    T_ESCRIBIR,
+    T_OPERADOR,          // + - * / %
+    T_ASIGNACION,        // <-
+    T_PUNTO,
+    T_COMA,
+    T_PAREN_ABRE,
+    T_PAREN_CIERRA,
+
+    // Errores léxicos
+    T_ERROR_GENERAL = 200,
+    T_ERROR_ASIGNACION,
+    T_ERROR_CONSTANTE,
+
+    // Fin de archivo
+    T_FDT,
+} Token;
+
+
 
 #endif

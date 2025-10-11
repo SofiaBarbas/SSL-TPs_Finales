@@ -50,19 +50,6 @@ extern int estadosTerminales[14];
 
 // Tabla de palabras reservadas y tokens
 
-typedef enum {
-    IDENTIFICADOR = 0,
-    CONSTANTE,
-    PROGRAMA,   
-    FIN,
-    ENTERO,
-    LEER,
-    ESCRIBIR,
-    OPERADOR,
-    ASGNACION,
-    CARACTERPUNTUACION
-} token;
-
 extern token tokens_palabras_reservadas[];
 
 // TP3 NUEVO AGREGADO
@@ -70,7 +57,7 @@ void match(token tok);
 token prox_token(void);
 int buscar(char* lexema, const char* palabraReservada[]);
 void error_sintactico(int token);
-void print_error_lexico(int token);
+void print_error_lexico(int token, const char* lexema, int es_error);
 extern bool debo_scanear;
 
 
