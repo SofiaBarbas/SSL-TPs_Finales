@@ -6,6 +6,38 @@
 #include "parser.h"
 
 typedef enum {
+    // Tokens léxicos
+    T_IDENTIFICADOR = 1,
+    T_CONSTANTE,
+    // Palabras reservadas
+    T_PROGRAMA,
+    T_FIN,
+    T_ENTERO,
+    T_LEER,
+    T_ESCRIBIR,
+    // Operadores y símbolos
+    T_MAS,        
+    T_MENOS,      
+    T_POR,        
+    T_DIV,       
+    T_MOD,        // %
+    T_ASIGNACION, // <-
+    T_PUNTO,
+    T_COMA,
+    T_PAREN_ABRE,
+    T_PAREN_CIERRA,
+    T_COMENTARIO,
+
+    // Errores léxicos
+    T_ERROR_GENERAL = 200,
+    T_ERROR_ASIGNACION,
+    T_ERROR_CONSTANTE,
+
+    // Fin de archivo
+    T_FDT,
+} Token;
+
+typedef enum {
     L = 0,
     D,
     PARENTESIS_ABRE,
@@ -36,11 +68,7 @@ bool estadoFinal(int estadoActual);
 bool esMiembro(int arr[], int tamanio, int elemento);
 int tipoDeError(int estadoActual, int caracter);
 TipoCaracter tipoDeCaracter(int caracter);
-int clasificarErrores(int tipoError, const char* lexema);
-bool esIdentificador(char* lexema);
-bool esConstante(const char* cadena);
-void clasificarCaracterEspecial(char c);
-void imprimir(int token, const char *lexema);
+void imprimirScan(int token, const char *lexema);
 
 extern int tabla[19][16];
 extern char lexema[256];
@@ -49,16 +77,19 @@ extern int estadosTerminales[14];
 
 
 // Tabla de palabras reservadas y tokens
-
-extern token tokens_palabras_reservadas[];
+extern const char* nombres_palabras_reservadas[];
+extern Token tokens_palabras_reservadas[];
+extern bool debo_scanear;
+extern Token token_actual;
 
 // TP3 NUEVO AGREGADO
-void match(token tok);
-token prox_token(void);
+void match(Token tok);
+Token prox_token(void);
 int buscar(char* lexema, const char* palabraReservada[]);
 void error_sintactico(int token);
 void print_error_lexico(int token, const char* lexema, int es_error);
-extern bool debo_scanear;
-
+void consumirHastaFinal(FILE* archivo);
+int saltarBlancosYComentarios(FILE* archivo);
+static Token map_estado_a_token(int estado);
 
 #endif

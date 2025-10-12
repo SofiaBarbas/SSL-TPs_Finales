@@ -1,177 +1,158 @@
-#include <stdio.h>
-#include <string.h>    
-#include "scanner.h"
 #include "parser.h"
 
-Token token_actual;
-
-void parser(void) {
+void parser() {
     programa();
+    match(T_FDT);
 }
 
 //programa : PROGRAMA IDENTIFICADOR listaSentencias FIN
 void programa() {
-    match(PROGRAMA);
-    match(IDENTIFICADOR);
+    match(T_PROGRAMA);
+    match(T_IDENTIFICADOR);
+    printf("Programa: %s\n", lexema);
     listaSentencias();
-    match(FIN);
+    match(T_FIN);
+    printf("fin\n");
 }
 
-//listaSentencias : { sentencia }
+//listaSentencias : sentencia o listaSentencias sentencia
 void listaSentencias() {
-    // primera sentencia (opcional)
-    if (prox_token()==ENTERO || prox_token()==IDENTIFICADOR ||
-        prox_token()==LEER   || prox_token()==ESCRIBIR) {
-        sentencia();
-    } else {
-        return;
-    }
+    // la primera es obligatoria
+    sentencia();
 
-    // resto de sentencias
-    while (prox_token() != FIN) {
-        int t = prox_token();  // cache
-        switch (t) {
-            case IDENTIFICADOR:
-            case ENTERO:
-            case LEER:
-            case ESCRIBIR:
-                sentencia();
-                break;
-            default:
-                match(prox_token());
-                break;
-        }
+    // resto opcional
+    while (prox_token() == T_ENTERO ||
+           prox_token() == T_IDENTIFICADOR ||
+           prox_token() == T_LEER ||
+           prox_token() == T_ESCRIBIR) {
+        sentencia();
     }
 }
 
 /* sentencia :
- ENTERO IDENTIFICADOR .
- | IDENTIFICADOR ASGNACION expresion .
- | LEER ( listaIdentificadores ) .
- | ESCRIBIR ( listaExpresiones ) .
+entero IDENTIFICADOR .
+IDENTIFICADOR <- expresion .
+LEER ( listaIdentificadores ) .
+ESCRIBIR ( listaExpresiones ) .
  */
 void sentencia() {
-    token tok = prox_token();
+    Token tok = prox_token();
+    
     switch (tok) {
-    case ENTERO:
-        match(ENTERO);
-        match(IDENTIFICADOR);
-        match(CARACTERPUNTUACION); // '.'
-        printf("Sentencia declaracion\n");
-        break;
+        case T_ENTERO:
+            printf("Sentencia declaración\n");
+            match(T_ENTERO);
+            match(T_IDENTIFICADOR);
+            match(T_PUNTO);
+            break;
+            
+        case T_IDENTIFICADOR:
+            printf("Sentencia asignación\n");
+            match(T_IDENTIFICADOR);
+            match(T_ASIGNACION);
+            expresion();
+            match(T_PUNTO);
+            break;
 
-    case IDENTIFICADOR:
-        match(IDENTIFICADOR);
-        match(ASGNACION);          // <-
-        expresion();
-        match(CARACTERPUNTUACION); // '.'
-        printf("Sentencia asignacion\n");
-        break;
-
-    case LEER:
-        match(LEER);
-        match(CARACTERPUNTUACION); // '('
-        listaIdentificadores();
-        match(CARACTERPUNTUACION); // ')'
-        match(CARACTERPUNTUACION); // '.'
-        printf("Sentencia leer\n");
-        break;
-
-    case ESCRIBIR:
-        match(ESCRIBIR);
-        match(CARACTERPUNTUACION); // '('
-        listaExpresiones();
-        match(CARACTERPUNTUACION); // ')'
-        match(CARACTERPUNTUACION); // '.'
-        printf("Sentencia escribir\n");
-        break;
-
-    default:
-        error_sintactico(tok);
-        break;
+        case T_LEER:
+            printf("Sentencia leer\n");
+            match(T_LEER);
+            match(T_PAREN_ABRE);
+            listaIdentificadores();
+            match(T_PAREN_CIERRA);
+            match(T_PUNTO);
+            break;
+            
+        case T_ESCRIBIR:
+            printf("Sentencia escribir\n");
+            match(T_ESCRIBIR);
+            match(T_PAREN_ABRE);
+            listaExpresiones();
+            match(T_PAREN_CIERRA);
+            match(T_PUNTO);
+            break;
     }
 }
 
-// <listaIdentificadores> -> IDENTIFICADOR { , IDENTIFICADOR }
+
+//listaIdentificadores: IDENTIFICADOR o listaIdentificadores , identificador
 void listaIdentificadores() {
-    match(IDENTIFICADOR);
-    while (prox_token() == CARACTERPUNTUACION && strcmp(lexema, ",") == 0) {
-        match(CARACTERPUNTUACION);   // ','
-        match(IDENTIFICADOR);
+    match(T_IDENTIFICADOR);
+
+    while (prox_token() == T_COMA) {
+        match(T_COMA);
+        match(T_IDENTIFICADOR);
     }
 }
 
-//<listaExpresiones> -> expresion { , expresion }
+//listaExpresiones: expresion o listaExpresiones , identificador
 void listaExpresiones() {
     expresion();
-    while (prox_token() == CARACTERPUNTUACION && strcmp(lexema, ",") == 0) {
-        match(CARACTERPUNTUACION);
+
+    while (prox_token() == T_COMA) {
+        match(T_COMA);
         expresion();
     }
 }
 
-//<expresion> -> termino { (+ | -) termino }
-static void expresion(void) {
+
+//expresion: termino o expresion + termino o expresion - termino
+void expresion() {
     termino();
-    while (prox_token() == OPERADOR &&
-        (strcmp(lexema, "+") == 0 || strcmp(lexema, "-") == 0)) {
-        match(OPERADOR);
+    while (prox_token() == T_MAS || prox_token() == T_MENOS) {
+        if (prox_token() == T_MAS) {
+            match(T_MAS);
+        } else {
+            match(T_MENOS);
+        }
         termino();
     }
 }
 
-//termino : primaria { (*|/|%) primaria }
-static void termino(void) {
+//termino : primaria o termino * primaria o termino/primaria o termino%primaria
+void termino(void) {
     primaria();
-    while (prox_token() == OPERADOR &&
-          (strcmp(lexema, "*") == 0 || strcmp(lexema, "/") == 0 || strcmp(lexema, "%") == 0)) {
-        match(OPERADOR);            
+    while (prox_token() == T_POR || prox_token() == T_DIV || prox_token() == T_MOD) {
+        if (prox_token() == T_POR) {
+            match(T_POR);
+        } else if (prox_token() == T_DIV) {
+            match(T_DIV);
+        } else {
+            match(T_MOD);
+        }
         primaria();
     }
 }
 
-/* primaria : IDENTIFICADOR
-            | CONSTANTE
-            | '(' expresion ')'
-            | '-' primaria       (menos unario, mayor precedencia) */
-static void primaria(void) {
+/* primaria : 
+identificador
+constante
+(expresion)
+-expresion*/
+void primaria(void) {
     switch (prox_token()) {
-    case IDENTIFICADOR:
-        match(IDENTIFICADOR);
-        break;
+        case T_IDENTIFICADOR:
+            match(T_IDENTIFICADOR);
+            break;
 
-    case CONSTANTE:
-        match(CONSTANTE);
-        break;
+        case T_CONSTANTE:
+            match(T_CONSTANTE);
+            break;
 
-    case CARACTERPUNTUACION:
-        /* esperamos '(' expresion ')' */
-        if (strcmp(lexema, "(") == 0) {
-            match(CARACTERPUNTUACION);     // '('
+        case T_PAREN_ABRE:
+            match(T_PAREN_ABRE);
             expresion();
-            if (prox_token() != CARACTERPUNTUACION || strcmp(lexema, ")") != 0) {
-                error_sintactico(prox_token());
-            }
-            match(CARACTERPUNTUACION);     // ')'
+            match(T_PAREN_CIERRA);
             break;
-        }
-        /* si llegó otra puntuación acá, es error */
-        error_sintactico(CARACTERPUNTUACION);
-        break;
 
-    case OPERADOR:
-        /* menos unario: '-' primaria */
-        if (strcmp(lexema, "-") == 0) {
-            match(OPERADOR);               // '-'
-            primaria();                    // unario con mayor precedencia
+        case T_MENOS:
+            match(T_MENOS);
+            // Por convención del Mini, el menos unario aplica a una expresión
+            expresion();
             break;
-        }
-        /* cualquier otro operador acá es error */
-        error_sintactico(OPERADOR);
-        break;
 
-    default:
-        error_sintactico(prox_token());
-        break;
+        default:
+            error_sintactico(prox_token());
+            break;
     }
 }
