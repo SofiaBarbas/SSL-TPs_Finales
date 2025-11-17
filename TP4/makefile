@@ -3,8 +3,8 @@
 
 TARGET = compilador
 
-PARSER_C = parser.c
-PARSER_H = parser.h
+PARSER_C = parser.tab.c
+PARSER_H = parser.tab.h
 LEX_C    = lex.yy.c
 
 CC = gcc
@@ -31,4 +31,5 @@ clean:
 
 distclean: clean
 	rm -f $(TARGET)
+
 
