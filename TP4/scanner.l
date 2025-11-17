@@ -37,6 +37,8 @@ LETRA       [A-Za-z]
 IDRE        {LETRA}({LETRA}|[0-9]|_)*
 WS          [ \t\r\n]+
 
+/*---
+
 %%
 
 /* espacios (actualiza yylineno automáticamente por %option yylineno) */
@@ -92,7 +94,8 @@ WS          [ \t\r\n]+
                     ++lex_errors;
                     fprintf(stderr, "Error léxico en línea %d: carácter inesperado '%s'\n",
                             yylineno, yytext);
-                    /* descartamos y seguimos */
+                    /* descarta y sigue */
                 }
 
 %%
+
