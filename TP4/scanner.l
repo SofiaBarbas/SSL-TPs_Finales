@@ -35,6 +35,7 @@ static void upper_str(char *s) {
 DIGIT       [0-9]
 LETRA       [A-Za-z]
 IDRE        {LETRA}({LETRA}|[0-9]|_)*
+/*IDRE porque es la expresión regular interna usada para reconocer identificadores, no el token ID*/
 WS          [ \t\r\n]+
 
 /*---*/
@@ -98,5 +99,6 @@ WS          [ \t\r\n]+
                 }
 
 %%
+
 
 
