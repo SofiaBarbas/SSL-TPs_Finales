@@ -1,11 +1,8 @@
-# ---------------------------------------------
 # Makefile
 # ---------------------------------------------
 
-# Nombre
 TARGET = compilador
 
-# Archivos fuente generados
 PARSER_C = parser.c
 PARSER_H = parser.h
 LEX_C    = lex.yy.c
@@ -34,3 +31,4 @@ clean:
 
 distclean: clean
 	rm -f $(TARGET)
+
