@@ -1,0 +1,14 @@
+programa: total
+Sentencia declaración: var1
+línea #3: Error léxico: identificador inválido: var1@2u
+línea #4: Error léxico: constante inválida: 123a2c
+Sentencia declaración: var2
+línea #6: Error léxico: asignación mal formada: <
+línea #7: syntax error, unexpected ')', expecting ID
+Sentencia asignación
+línea #9: Error léxico: cadena desconocida: @^!
+línea #9: syntax error, unexpected '.', expecting ID
+línea #11: syntax error, unexpected '*', expecting ID or CTE or '-' or '('
+Sentencia escribir
+Errores de compilación
+Errors sintácticos: 3 - Errores léxicos: 4

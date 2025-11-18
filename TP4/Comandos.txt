@@ -1,0 +1,6 @@
+flex scanner.l
+bison parser.y
+gcc main.c -o tp4.exe
+
+./main.c < entrada.txt > salidaok.txt 
+./main.c < entradaerr.txt > salidaerr.txt

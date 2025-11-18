@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "parser.tab.h"    /* generado por bison en el makefile*/
 
 extern int yyparse(void);
 extern int lex_errors;
