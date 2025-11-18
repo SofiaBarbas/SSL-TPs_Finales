@@ -12,6 +12,10 @@
 /* para msj de errores */
 %define parse.error verbose
 
+/* directivas para los nombres de archivo de salida segun punto h del enunciado*/
+%output "parser.c"
+%defines "parser.h"
+
 /* tipos de val */
 %union {
     char* str;
