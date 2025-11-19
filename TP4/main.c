@@ -9,8 +9,15 @@ int main(void) {
 
     yyparse();
 
-    printf("Errores lexicos: %d\n", lex_errors);
-    printf("Errores sintacticos: %d\n", syn_errors);
+    // el archivo del enunciado incluye un error ortografico en el primer "Errores", pero lo conservamos para ajustarnos al enunciado
 
-    return 0;
+    if (syn_errors + lex_errors == 0) {
+        printf("Compilación terminada con éxito\n");
+        printf("Errors sintácticos: %d - Errores léxicos: %d\n", syn_errors, lex_errors);
+        return 0;
+    } else {
+        printf("Errores de compilación\n");
+        printf("Errors sintácticos: %d - Errores léxicos: %d\n", syn_errors, lex_errors);
+        return 1;
+    }
 }
