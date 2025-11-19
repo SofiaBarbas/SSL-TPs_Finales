@@ -5,7 +5,7 @@
 **Sintaxis y Semántica de los Lenguajes K2053**
 
 ## Descripción
-- Armar un escáner para lenguaje mini. Armar un parser para lenguaje mini que acople al escáner. Afianzar el conocimiento de las herramientas flex y bison, y la intergración entre ambas.
+- Armar un escáner para lenguaje mini. Armar un parser para lenguaje mini. Coordinación entre parser y escaner. Afianzar el conocimiento de las herramientas flex y bison, y la intergración entre ambas.
 
 ## Archivos del proyecto
 
