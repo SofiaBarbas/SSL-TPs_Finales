@@ -9,7 +9,7 @@ int main(void) {
 
     yyparse();
 
-    // el archivo del enunciado incluye un error ortografico en el primer "Errores", pero lo conservamos para ajustarnos al enunciado
+    //el archivo del enunciado incluye un error ortografico en el primer "Errores", pero lo conservamos para ajustarnos al enunciado
 
     if (syn_errors + lex_errors == 0) {
         printf("Compilación terminada con éxito\n");
@@ -21,3 +21,4 @@ int main(void) {
         return 1;
     }
 }
+
