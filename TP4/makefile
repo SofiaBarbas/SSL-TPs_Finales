@@ -1,35 +1,33 @@
-# Makefile
-# ---------------------------------------------
-
 TARGET = compilador
 
-PARSER_C = parser.tab.c
-PARSER_H = parser.tab.h
-LEX_C    = lex.yy.c
-
 CC = gcc
-CFLAGS = -std=c23 -Wall -Wextra
+CFLAGS = -g -Wall -pedantic-errors -D_GNU_SOURCE -Wno-switch -std=c23
+LFLAGS =
 
-# Librerías necesarias para flex
-LFLAGS = -lfl
+GEN_SOURCES = parser.c parser.h scanner.c scanner.h
+SOURCES = main.c parser.c scanner.c
+OBJECTS = $(SOURCES:.c=.o)
 
 all: $(TARGET)
 
-# Parser con Bison
-$(PARSER_C) $(PARSER_H): parser.y
+$(TARGET): $(OBJECTS)
+	$(CC) $(OBJECTS) -o $(TARGET)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+parser.c parser.h: parser.y
 	bison -d parser.y
 
-# Scanner con Flex
-$(LEX_C): scanner.l
+# el scanner (scanner.c y scanner.h) se genera a partir de scanner.l y depende del parser.h (para las definiciones de tokens)
+scanner.c scanner.h: scanner.l parser.h
 	flex scanner.l
 
-$(TARGET): $(PARSER_C) $(LEX_C)
-	$(CC) $(CFLAGS) $(PARSER_C) $(LEX_C) -o $(TARGET) $(LFLAGS)
+main.o: main.c parser.h
+parser.o: parser.c scanner.h
+scanner.o: scanner.c parser.h
 
 clean:
-	rm -f $(TARGET) $(PARSER_C) $(PARSER_H) $(LEX_C)
-
-distclean: clean
-	rm -f $(TARGET)
+	rm -f $(TARGET) $(OBJECTS) $(GEN_SOURCES)
 
 
