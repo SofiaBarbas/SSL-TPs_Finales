@@ -2,6 +2,7 @@
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
+    #include "scanner.h"
 
     int yylex(void);
     void yyerror(const char *s);
@@ -117,7 +118,8 @@ expr
 %%
 
 void yyerror(const char *s) {
-    /* cuenta y devuelve cantidad de errores */
-    syn_errors++;
-    fprintf(stdout, "%s\n", s);
+  /* cuenta y devuelve cantidad de errores */
+  syn_errors++;
+  /* mostrar el mensaje de error con numero de linea como en salidaerr.txt */
+  fprintf(stdout, "línea #%d: %s\n", yylineno, s);
 }
