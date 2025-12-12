@@ -1,27 +1,15 @@
 #include "scanner.h"
 
-int tabla [19][16]= { 
-    {1, 3, 5, 6, 7, 8, 9, 10,11,12,13,14,17,0, 16,17},     //0-
-    {1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 },     //1
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //2+
-    {17, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4},     //3 
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //4+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //5+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //6+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //7+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //8+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //9+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //10+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //11+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //12+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //13+
-    {17,17,17,17,17,17,15,17,17,17,17,17,17,17,17,17},     //14
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //15+
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     //16+
-    {18,18,18,18,18,18,18,18,18,18,18,18,17,18,18,17},     // 17
-    {99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99},     // 18
+// TT optimizada: solo contiene filas para estados NO finales.
+// Los estados finales no requieren transicion (el automata se detiene).
+int tabla[5][16] = {
+    // L, D, (, ), ,, ., -, +, *, /, %, <, #, ESP, FDT, OTRO
+    {1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 0, 16, 17},   // ESTADO_INICIAL (0)
+    {1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2},           // ESTADO_REC_ID (1)
+    {17, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4},          // ESTADO_REC_CONST (3)
+    {17, 17, 17, 17, 17, 17, 15, 17, 17, 17, 17, 17, 17, 17, 17, 17}, // ESTADO_REC_ASIGNACION (14)
+    {18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 17, 18, 18, 17}  // ESTADO_ERROR_DETECTADO (17)
 };
-//la tabla serian 18 estados y 16 clases de caracter
 
 int estadosTerminales[14] = {
     ESTADO_ID_FINAL, ESTADO_CONST_FINAL, ESTADO_PARENTESIS_ABRE, ESTADO_PARENTESIS_CIERRA,
@@ -74,9 +62,21 @@ int scanner(FILE* archivo) {
 }
 
 int funcionDeTransicion(int estadoActual, int caracter) 
-{ //lo que hace es pasar de estado en estado
+{ 
     int columna = tipoDeCaracter(caracter);    //clasifico el carácter
-    return tabla[estadoActual][columna];   //busco el próximo estado
+    int fila = -1;
+
+    // mapeo de estado actual a fila de la tabla optimizada
+    switch (estadoActual) {
+        case ESTADO_INICIAL:         fila = 0; break;
+        case ESTADO_REC_ID:          fila = 1; break;
+        case ESTADO_REC_CONST:       fila = 2; break;
+        case ESTADO_REC_ASIGNACION:  fila = 3; break;
+        case ESTADO_ERROR_DETECTADO: fila = 4; break;
+        default: return ESTADO_TRAP; // no deberia ocurrir si se llama solo con estados no finales
+    }
+
+    return tabla[fila][columna];   //busco el proximo estado
 }
 
 void concatenarLexema(int caracter) 
