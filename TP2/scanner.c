@@ -1,10 +1,5 @@
 #include "scanner.h"
 
-// Valores de los errores
-#define ERROR_COMUN 200
-#define ERROR_ASIGNACION 201
-#define ERROR_CONSTANTE 202
-
 int tabla [19][16]= { 
     {1, 3, 5, 6, 7, 8, 9, 10,11,12,13,14,17,0, 16,17},     //0-
     {1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 },     //1
@@ -28,26 +23,30 @@ int tabla [19][16]= {
 };
 //la tabla serian 18 estados y 16 clases de caracter
 
-int estadosTerminales[14] = {2,4,5,6,7,8,9,10,11,12,13,15,16,18};
+int estadosTerminales[14] = {
+    ESTADO_ID_FINAL, ESTADO_CONST_FINAL, ESTADO_PARENTESIS_ABRE, ESTADO_PARENTESIS_CIERRA,
+    ESTADO_COMA, ESTADO_PUNTO, ESTADO_MENOS, ESTADO_MAS, ESTADO_ASTERISCO, ESTADO_BARRA,
+    ESTADO_PORCIENTO, ESTADO_ASIGNACION_FINAL, ESTADO_FDT, ESTADO_ERROR_FINAL
+};
 
 char lexema[256]; //aqui podemos ir guardando el lexema que vamos formando
 int  posicionLexema = 0;    // índice actual
 
 int scanner(FILE* archivo) {
     int caracterActual; //lo coloque int porque puede ser cualquier ASCII o EOF
-    int estadoActual = 0; // estado inicial
-    int estadoPrevio = 0;
+    int estadoActual = ESTADO_INICIAL; // estado inicial
+    int estadoPrevio = ESTADO_INICIAL;
 
     posicionLexema = 0;
     lexema[0] = '\0'; //inicializo el lexema como cadena
 
     //Primer Caracter   
     caracterActual = fgetc(archivo); //leo el primer caracter del archivo
-    estadoPrevio = 0;
+    estadoPrevio = ESTADO_INICIAL;
     estadoActual = funcionDeTransicion(estadoActual, caracterActual); //avanzo con el primer caracter
     concatenarLexema(caracterActual); // concateno el primer caracter
 
-    while (!estadoFinal(estadoActual) && estadoActual != 99) {
+    while (!estadoFinal(estadoActual) && estadoActual != ESTADO_TRAP) {
         estadoPrevio = estadoActual;
         caracterActual = fgetc(archivo);
         estadoActual = funcionDeTransicion(estadoActual, caracterActual);
@@ -55,7 +54,7 @@ int scanner(FILE* archivo) {
         if (estadoFinal(estadoActual)) {
             devolverFlujo(estadoActual, caracterActual, archivo);
             
-            if (estadoActual == 18) {
+            if (estadoActual == ESTADO_ERROR_FINAL) {
                 return tipoDeError(estadoPrevio, caracterActual);
             }
         } else {
@@ -65,7 +64,7 @@ int scanner(FILE* archivo) {
     }
 
     //con esta funcion manejamos los errores
-    if (estadoActual == 99) {
+    if (estadoActual == ESTADO_TRAP) {
         ungetc(caracterActual, archivo); //devuelvo el caracter que no me sirvio
         int tipoError = tipoDeError(estadoPrevio, caracterActual);  
         return tipoError;
@@ -94,7 +93,7 @@ void concatenarLexema(int caracter)
 
 void devolverFlujo(int estadoFinalAlcanzado, int caracter, FILE* archivo) 
 {
-    if ((estadoFinalAlcanzado == 2 || estadoFinalAlcanzado == 4 || estadoFinalAlcanzado == 18) && caracter != EOF) {
+    if ((estadoFinalAlcanzado == ESTADO_ID_FINAL || estadoFinalAlcanzado == ESTADO_CONST_FINAL || estadoFinalAlcanzado == ESTADO_ERROR_FINAL) && caracter != EOF) {
         // Este caracter NO pertenece al token: se devuelve al flujo
         ungetc(caracter, archivo);
         // y NO se toca el lexema (no hay nada que “deshacer”).
@@ -103,7 +102,7 @@ void devolverFlujo(int estadoFinalAlcanzado, int caracter, FILE* archivo)
 
 bool estadoFinal(int estadoActual)
 {
-    return esMiembro(estadosTerminales, 13, estadoActual);
+    return esMiembro(estadosTerminales, 14, estadoActual);
 }
 
 bool esMiembro(int arr[], int tamanio, int elemento)
@@ -119,16 +118,16 @@ bool esMiembro(int arr[], int tamanio, int elemento)
 int tipoDeError(int estadoPrevio, int caracter) {
     // Si el lexema empieza con '<' y NO es '<-' => error de asignación
     if (lexema[0] == '<' && lexema[1] != '-') {
-        return ERROR_ASIGNACION;
+        return TOKEN_ERROR_ASIGNACION;
     }
 
     // Si querés mantener "error de constante":
-    if (estadoPrevio == 3 && isalpha(caracter)) {
-        return ERROR_CONSTANTE;
+    if (estadoPrevio == ESTADO_REC_CONST && isalpha(caracter)) {
+        return TOKEN_ERROR_CONSTANTE;
     }
 
     // Cualquier otro símbolo inválido
-    return ERROR_COMUN;
+    return TOKEN_ERROR_GENERAL;
 }
 
 TipoCaracter tipoDeCaracter(int caracter) {
