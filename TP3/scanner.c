@@ -295,7 +295,7 @@ static Token map_estado_a_token(int estado) {
         case 12: return T_DIV;
         case 13: return T_MOD;
         case 15: return T_ASIGNACION;
-        case 17: return T_FDT;          // según tu tabla, 17 llega a FDT
+        case 16: return T_FDT;          
         default: return T_ERROR_GENERAL;
     }
 }
