@@ -120,7 +120,7 @@ void devolverFlujo(int estadoFinalAlcanzado, int caracter, FILE* archivo)
 
 bool estadoFinal(int estadoActual)
 {
-    return esMiembro(estadosTerminales, 13, estadoActual);
+    return esMiembro(estadosTerminales, 14, estadoActual);
 }
 
 bool esMiembro(int arr[], int tamanio, int elemento)
