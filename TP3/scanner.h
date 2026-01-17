@@ -6,8 +6,11 @@
 #include "parser.h"
 
 typedef enum {
+    // Fin de archivo
+    T_FDT = 0,
+
     // Tokens léxicos
-    T_IDENTIFICADOR = 1,
+    T_IDENTIFICADOR,
     T_CONSTANTE,
     // Palabras reservadas
     T_PROGRAMA,
@@ -33,8 +36,6 @@ typedef enum {
     T_ERROR_ASIGNACION,
     T_ERROR_CONSTANTE,
 
-    // Fin de archivo
-    T_FDT,
 } Token;
 
 typedef enum {
