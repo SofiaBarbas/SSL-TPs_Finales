@@ -91,6 +91,5 @@ void error_sintactico(int token);
 void print_error_lexico(int token, const char* lexema, int es_error);
 void consumirHastaFinal(FILE* archivo);
 int saltarBlancosYComentarios(FILE* archivo);
-static Token map_estado_a_token(int estado);
 
 #endif

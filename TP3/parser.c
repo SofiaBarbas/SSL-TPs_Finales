@@ -71,6 +71,10 @@ void sentencia() {
             match(T_PAREN_CIERRA);
             match(T_PUNTO);
             break;
+            
+        default:
+            error_sintactico(tok);
+            break;
     }
 }
 

@@ -1,28 +1,30 @@
 # Compilador
 CC = gcc
 
-# Opciones del compilador
+# Opciones del compilador (Incluye -c para compilar a objeto)
 CFLAGS = -g -Wall -c -pedantic-errors -std=c2x
 
-#Objetivos
+# Objetivos
 .PHONY: all clean run
 
-all: programaParser
+all: parser_app
 
-programaParser : main.o scanner.o parser.o
-	$(CC) main.o scanner.o parser.o -o programaParser
+# Linkeo del ejecutable
+parser_app: main.o parser.o scanner.o
+	$(CC) main.o parser.o scanner.o -o parser_app
 
-main.o : main.c parser.h scanner.h
-	$(CC) $(CFLAGS) main.c parser.h scanner.h -o main.o
+# Compilacion de los archivos objetos
+main.o: main.c scanner.h parser.h
+	$(CC) $(CFLAGS) main.c -o main.o
 
-scanner.o : scanner.c scanner.h 
+scanner.o: scanner.c scanner.h parser.h
 	$(CC) $(CFLAGS) scanner.c -o scanner.o
 
-parser.o : parser.c parser.h
+parser.o: parser.c parser.h scanner.h
 	$(CC) $(CFLAGS) parser.c -o parser.o
 
 clean:
-	 rm -f programaParser *.o
+	rm -f parser_app *.o
 
-run: programaParser
-	./programaParser
+run: parser_app
+	./parser_app < entradaok.txt

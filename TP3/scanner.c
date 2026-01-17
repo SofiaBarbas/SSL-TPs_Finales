@@ -13,6 +13,8 @@ const char* nombres_palabras_reservadas[] = {"programa", "fin", "entero", "leer"
 bool debo_scanear = true;
 Token token_actual;
 
+static Token map_estado_a_token(int estado);
+
 // Valores de los errores
 #define ERROR_COMUN 200
 #define ERROR_ASIGNACION 201
